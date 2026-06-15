@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Witch Spell Atelier — simulador de magia (fan-made)</title>
+    <meta
+      name="description"
+      content="Simulador de magia fan-made inspirado em Witch Hat Atelier: desenhe um anel, um sigilo e sinais e veja o feitiço compilar em efeitos animados."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="stylesheet" href="./assets/css/debug.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__titles">
+          <h1>Witch Spell Atelier</h1>
+          <p class="app-header__subtitle">
+            Desenhe o anel, o sigilo e os sinais. Feche o anel para conjurar.
+          </p>
+        </div>
+        <p class="app-header__disclaimer">
+          Projeto fan-made e não-oficial, sem afiliação com os detentores dos
+          direitos de <em>Witch Hat Atelier</em>. Glifos e efeitos são
+          interpretações originais — não há assets oficiais aqui.
+        </p>
+      </header>
+
+      <main class="workspace">
+        <!-- LEFT: controls + live spell summary -->
+        <section class="control-panel" aria-label="Controles do feitiço">
+          <div class="control-panel__actions">
+            <button id="undoButton" type="button" class="btn">Desfazer</button>
+            <button id="clearButton" type="button" class="btn btn--ghost">Limpar</button>
+          </div>
+
+          <div class="control-panel__toggles">
+            <label class="toggle">
+              <input id="guidesToggle" type="checkbox" checked />
+              <span>Guias do anel</span>
+            </label>
+            <label class="toggle">
+              <input id="diagnosticsToggle" type="checkbox" checked />
+              <span>Diagnósticos</span>
+            </label>
+          </div>
+
+          <div class="summary-band">
+            <div class="summary-band__row">
+              <span class="summary-band__label">Estado</span>
+              <span id="statusValue" class="summary-band__value status-chip">vazio</span>
+            </div>
+            <div class="summary-band__row">
+              <span class="summary-band__label">Elemento</span>
+              <span id="elementValue" class="summary-band__value">—</span>
+            </div>
+            <div class="summary-band__row">
+              <span class="summary-band__label">Manifestação</span>
+              <span id="manifestationValue" class="summary-band__value">—</span>
+            </div>
+          </div>
+
+          <ul class="meter-list">
+            <li class="meter-row">
+              <span class="meter-row__label">Qualidade</span>
+              <span class="meter"><span id="qualityMeter" class="meter__fill"></span></span>
+              <span id="qualityMeterValue" class="meter-row__value">0.00</span>
+            </li>
+            <li class="meter-row">
+              <span class="meter-row__label">Estabilidade</span>
+              <span class="meter"><span id="stabilityMeter" class="meter__fill"></span></span>
+              <span id="stabilityMeterValue" class="meter-row__value">0.00</span>
+            </li>
+            <li class="meter-row">
+              <span class="meter-row__label">Força</span>
+              <span class="meter"><span id="forceMeter" class="meter__fill"></span></span>
+              <span id="forceMeterValue" class="meter-row__value">0.00</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- CENTER: paper canvas -->
+        <section class="canvas-panel" aria-label="Papel de desenho">
+          <div class="canvas-shell">
+            <canvas id="glyphCanvas" width="1200" height="800"></canvas>
+            <canvas id="effectCanvas" width="1200" height="800"></canvas>
+            <p id="canvasHint" class="canvas-hint">
+              Desenhe um anel e um sigilo no centro. Feche o anel para ativar.
+            </p>
+          </div>
+        </section>
+
+        <!-- RIGHT: dictionary reference + diagnostics -->
+        <section class="dictionary-panel" aria-label="Referência e diagnósticos">
+          <div class="panel-tabs panel-tabs--root">
+            <button class="panel-tab-button is-active" data-root-target="dictionaryRootPanel" type="button">
+              Dicionário
+            </button>
+            <button class="panel-tab-button" data-root-target="diagnosticRootPanel" type="button">
+              Diagnóstico
+            </button>
+          </div>
+
+          <div id="dictionaryRootPanel" class="root-panel reference-panel is-active">
+            <div class="panel-tabs panel-tabs--dictionary">
+              <button class="dictionary-tab-button is-active" data-dictionary-target="sampleSpellReferencePanel" type="button">
+                Exemplos
+              </button>
+              <button class="dictionary-tab-button" data-dictionary-target="sigilReferencePanel" type="button">
+                Sigilos
+              </button>
+              <button class="dictionary-tab-button" data-dictionary-target="signReferencePanel" type="button">
+                Sinais
+              </button>
+            </div>
+            <div id="sampleSpellReferencePanel" class="dictionary-subpanel is-active">
+              <div id="sampleSpellReferenceCards" class="reference-cards"></div>
+            </div>
+            <div id="sigilReferencePanel" class="dictionary-subpanel">
+              <div id="sigilReferenceCards" class="reference-cards"></div>
+            </div>
+            <div id="signReferencePanel" class="dictionary-subpanel">
+              <div id="signReferenceCards" class="reference-cards"></div>
+            </div>
+          </div>
+
+          <div id="diagnosticRootPanel" class="root-panel diagnostics-panel">
+            <div class="panel-tabs panel-tabs--diagnostic">
+              <button class="diagnostic-tab-button is-active" data-diagnostic-target="parserPanel" type="button">
+                Parser
+              </button>
+              <button class="diagnostic-tab-button" data-diagnostic-target="astPanel" type="button">
+                GlyphAST
+              </button>
+              <button class="diagnostic-tab-button" data-diagnostic-target="irPanel" type="button">
+                SpellIR
+              </button>
+            </div>
+            <div id="parserPanel" class="diagnostic-subpanel is-active">
+              <button class="diagnostic-copy-button" data-copy-target="parserPanelShell" type="button">Copiar</button>
+              <div id="parserPanelShell" class="diagnostic-shell"></div>
+            </div>
+            <div id="astPanel" class="diagnostic-subpanel">
+              <button class="diagnostic-copy-button" data-copy-target="astPanelShell" type="button">Copiar</button>
+              <div id="astPanelShell" class="diagnostic-shell"></div>
+            </div>
+            <div id="irPanel" class="diagnostic-subpanel">
+              <button class="diagnostic-copy-button" data-copy-target="irPanelShell" type="button">Copiar</button>
+              <div id="irPanelShell" class="diagnostic-shell"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>witch-spell-atelier · projeto de estudo</span>
+        <nav class="app-footer__tools">
+          <a href="./tools/strokeTemplateMaker.html">Template Maker</a>
+          <a href="./tools/strokeTemplateViewer.html">Template Viewer</a>
+          <a href="./tools/sigilSignDetectorLab.html">Detector Lab</a>
+          <a href="./tools/spellEffectLab.html">Effect Lab</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

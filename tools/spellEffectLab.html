@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spell Effect Lab — Witch Spell Atelier</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="./toolStyles.css" />
+  </head>
+  <body>
+    <div class="tool-shell">
+      <header>
+        <h1>Spell Effect Lab</h1>
+        <p>Ajuste os campos do SpellIR e veja o efeito de partículas em tempo real.</p>
+      </header>
+      <div class="tool-main">
+        <div class="tool-canvas-wrap" style="background: #14110e">
+          <canvas id="effectCanvas" width="480" height="480" style="background: #14110e"></canvas>
+        </div>
+        <div class="tool-side">
+          <label>
+            Elemento
+            <select id="elementSelect">
+              <option value="fire">Fogo</option>
+              <option value="water">Água</option>
+              <option value="wind">Vento</option>
+              <option value="earth">Terra</option>
+              <option value="light">Luz</option>
+            </select>
+          </label>
+          <div id="ranges"></div>
+        </div>
+      </div>
+      <a class="tool-back" href="../index.html">← voltar ao simulador</a>
+    </div>
+    <script type="module" src="./spellEffectLab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+/* Shared styling for the authoring tools. */
+.tool-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tool-shell h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.tool-shell header p {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.tool-main {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(280px, 380px);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .tool-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-canvas-wrap {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.tool-canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  background: #efe3c8;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.tool-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-actions button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-line);
+  background: var(--accent);
+  color: #2a1d0a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tool-actions button.ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.tool-side label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-side input[type="number"],
+.tool-side select,
+.tool-side textarea {
+  background: var(--panel-soft);
+  border: 1px solid var(--panel-line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 8px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.tool-side textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.tool-range {
+  display: grid;
+  grid-template-columns: 110px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.tool-range input[type="range"] {
+  width: 100%;
+}
+
+.tool-range output {
+  font-family: var(--mono);
+  text-align: right;
+  color: var(--text);
+}
+
+.tool-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-result {
+  background: var(--panel-soft);
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.tool-result strong {
+  color: var(--accent);
+}
+
+.tool-result .muted {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.tool-back {
+  color: var(--accent-soft);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.viewer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stroke Template Maker — Witch Spell Atelier</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="./toolStyles.css" />
+  </head>
+  <body>
+    <div class="tool-shell">
+      <header>
+        <h1>Stroke Template Maker</h1>
+        <p>Desenhe um glifo original e copie o JSON normalizado (0..1) para colar em sigils.json ou signs.json.</p>
+      </header>
+      <div class="tool-main">
+        <div class="tool-canvas-wrap">
+          <canvas id="makerCanvas" width="440" height="440"></canvas>
+        </div>
+        <div class="tool-side">
+          <div class="tool-actions">
+            <button id="undoButton" type="button">Desfazer</button>
+            <button id="clearButton" type="button" class="ghost">Limpar</button>
+            <button id="copyButton" type="button">Copiar JSON</button>
+          </div>
+          <label>
+            Amostras por traço
+            <input id="samplesInput" type="number" value="32" min="8" max="64" />
+          </label>
+          <label>
+            strokeTemplate
+            <textarea id="output" rows="18" readonly></textarea>
+          </label>
+        </div>
+      </div>
+      <a class="tool-back" href="../index.html">← voltar ao simulador</a>
+    </div>
+    <script type="module" src="./strokeTemplateMaker.js"></script>
+  </body>
+</html>

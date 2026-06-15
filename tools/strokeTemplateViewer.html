@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stroke Template Viewer — Witch Spell Atelier</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="./toolStyles.css" />
+  </head>
+  <body>
+    <div class="tool-shell">
+      <header>
+        <h1>Stroke Template Viewer</h1>
+        <p>Visualize todos os templates de traço do dicionário (sigilos e sinais).</p>
+      </header>
+      <section>
+        <h2 style="color: var(--accent-soft); font-size: 1rem">Sigilos</h2>
+        <div id="sigilGrid" class="viewer-grid"></div>
+      </section>
+      <section>
+        <h2 style="color: var(--accent-soft); font-size: 1rem">Sinais</h2>
+        <div id="signGrid" class="viewer-grid"></div>
+      </section>
+      <a class="tool-back" href="../index.html">← voltar ao simulador</a>
+    </div>
+    <script type="module" src="./strokeTemplateViewer.js"></script>
+  </body>
+</html>

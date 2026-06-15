@@ -1,0 +1,117 @@
+[
+  {
+    "id": "fire",
+    "displayName": "Fogo",
+    "element": "fire",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": false,
+    "semantic": { "force": 0.16, "focus": 0.06, "spread": 0.02, "range": 0.06, "lifetimeBias": -0.06 },
+    "sourceNotes": "Interpretação fan-made: um triângulo apontando para cima, a chama que sobe.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.5, "y": 0.12 },
+          { "x": 0.86, "y": 0.86 },
+          { "x": 0.14, "y": 0.86 },
+          { "x": 0.5, "y": 0.12 }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "water",
+    "displayName": "Água",
+    "element": "water",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": false,
+    "semantic": { "force": 0.04, "focus": 0.1, "spread": 0.06, "range": 0.04, "lifetimeBias": 0.1 },
+    "sourceNotes": "Interpretação fan-made: um triângulo apontando para baixo, a gota que desce.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.14, "y": 0.16 },
+          { "x": 0.86, "y": 0.16 },
+          { "x": 0.5, "y": 0.88 },
+          { "x": 0.14, "y": 0.16 }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wind",
+    "displayName": "Vento",
+    "element": "wind",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": false,
+    "semantic": { "force": 0.08, "focus": -0.06, "spread": 0.18, "range": 0.14, "lifetimeBias": -0.02 },
+    "sourceNotes": "Interpretação fan-made: duas rajadas em ziguezague, o ar em movimento.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.1, "y": 0.34 },
+          { "x": 0.3, "y": 0.2 },
+          { "x": 0.5, "y": 0.4 },
+          { "x": 0.7, "y": 0.2 },
+          { "x": 0.9, "y": 0.4 }
+        ],
+        [
+          { "x": 0.1, "y": 0.78 },
+          { "x": 0.3, "y": 0.62 },
+          { "x": 0.5, "y": 0.82 },
+          { "x": 0.7, "y": 0.62 },
+          { "x": 0.9, "y": 0.82 }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "earth",
+    "displayName": "Terra",
+    "element": "earth",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": false,
+    "semantic": { "force": 0.18, "focus": 0.12, "spread": -0.06, "range": -0.04, "lifetimeBias": 0.16 },
+    "sourceNotes": "Interpretação fan-made: um quadrado fechado, a rocha estável.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.16, "y": 0.16 },
+          { "x": 0.84, "y": 0.16 },
+          { "x": 0.84, "y": 0.84 },
+          { "x": 0.16, "y": 0.84 },
+          { "x": 0.16, "y": 0.16 }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "light",
+    "displayName": "Luz",
+    "element": "light",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": true,
+    "semantic": { "force": 0.1, "focus": 0.16, "spread": -0.02, "range": 0.2, "lifetimeBias": 0.04 },
+    "sourceNotes": "Interpretação fan-made: um asterisco de três traços, os raios que irradiam.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.5, "y": 0.1 },
+          { "x": 0.5, "y": 0.9 }
+        ],
+        [
+          { "x": 0.17, "y": 0.3 },
+          { "x": 0.83, "y": 0.7 }
+        ],
+        [
+          { "x": 0.83, "y": 0.3 },
+          { "x": 0.17, "y": 0.7 }
+        ]
+      ]
+    }
+  }
+]

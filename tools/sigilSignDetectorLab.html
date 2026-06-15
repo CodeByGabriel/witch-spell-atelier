@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sigil/Sign Detector Lab — Witch Spell Atelier</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="./toolStyles.css" />
+  </head>
+  <body>
+    <div class="tool-shell">
+      <header>
+        <h1>Sigil/Sign Detector Lab</h1>
+        <p>Desenhe um símbolo dentro de um anel sintético e veja o reconhecimento (top matches, status, rotação).</p>
+      </header>
+      <div class="tool-main">
+        <div class="tool-canvas-wrap">
+          <canvas id="labCanvas" width="440" height="440"></canvas>
+        </div>
+        <div class="tool-side">
+          <div class="tool-actions">
+            <button id="undoButton" type="button">Desfazer</button>
+            <button id="clearButton" type="button" class="ghost">Limpar</button>
+          </div>
+          <p class="muted" style="color: var(--text-dim); font-size: 0.78rem; margin: 0">
+            Dica: desenhe no centro para sigilos; na borda inferior para sinais (pose canônica 270°).
+          </p>
+          <div id="results" class="tool-results"></div>
+        </div>
+      </div>
+      <a class="tool-back" href="../index.html">← voltar ao simulador</a>
+    </div>
+    <script type="module" src="./sigilSignDetectorLab.js"></script>
+  </body>
+</html>

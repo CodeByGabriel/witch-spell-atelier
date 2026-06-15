@@ -1,0 +1,77 @@
+/* JSON tree styling for the Parser / GlyphAST / SpellIR diagnostic panels. */
+
+.diagnostic-shell {
+  font-family: var(--mono, monospace);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text, #efe6d6);
+  background: rgba(20, 17, 14, 0.6);
+  border: 1px solid var(--panel-line, #4a4138);
+  border-radius: 8px;
+  padding: 28px 12px 12px;
+  overflow: auto;
+  max-height: 60vh;
+  word-break: break-word;
+}
+
+.diagnostic-json .json-node {
+  margin-left: 2px;
+}
+
+.diagnostic-json .json-children {
+  margin-left: 14px;
+  border-left: 1px solid rgba(74, 65, 56, 0.6);
+  padding-left: 10px;
+}
+
+.diagnostic-json summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.diagnostic-json summary::-webkit-details-marker {
+  display: none;
+}
+
+.diagnostic-json summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 12px;
+  color: var(--text-dim, #b6a892);
+}
+
+.diagnostic-json details[open] > summary::before {
+  content: "▾";
+}
+
+.json-key {
+  color: var(--accent-soft, #6fb4c8);
+}
+
+.json-meta {
+  color: var(--text-dim, #b6a892);
+  font-style: italic;
+  margin: 0 4px;
+  font-size: 0.7rem;
+}
+
+.json-row {
+  padding-left: 12px;
+}
+
+.json-string {
+  color: #c9e29a;
+}
+
+.json-number {
+  color: #e0b15f;
+}
+
+.json-boolean {
+  color: #d98fb0;
+}
+
+.json-null {
+  color: #8a8076;
+  font-style: italic;
+}
