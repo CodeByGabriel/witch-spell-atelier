@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#2a2118" />
+      <stop offset="70%" stop-color="#16110d" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6c66a" />
+      <stop offset="100%" stop-color="#a9863a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Original geometric magic ring (fan-made, not an official asset) -->
+  <g transform="translate(330 315)" fill="none" stroke-linecap="round">
+    <circle r="210" stroke="#c9a44a" stroke-width="2" opacity="0.7" />
+    <circle r="168" stroke="#3fa89b" stroke-width="1.4" opacity="0.55" stroke-dasharray="3 10" />
+    <circle r="108" stroke="#c9a44a" stroke-width="1.2" opacity="0.5" stroke-dasharray="2 7" />
+    <path d="M0 -120 L104 90 L-104 90 Z" stroke="#3fa89b" stroke-width="3" opacity="0.85" />
+    <g stroke="#c9a44a" stroke-width="2" opacity="0.6">
+      <line x1="0" y1="-210" x2="0" y2="-186" />
+      <line x1="0" y1="210" x2="0" y2="186" />
+      <line x1="-210" y1="0" x2="-186" y2="0" />
+      <line x1="210" y1="0" x2="186" y2="0" />
+      <line x1="148" y1="-148" x2="132" y2="-132" />
+      <line x1="-148" y1="-148" x2="-132" y2="-132" />
+      <line x1="148" y1="148" x2="132" y2="132" />
+      <line x1="-148" y1="148" x2="-132" y2="132" />
+    </g>
+  </g>
+
+  <!-- Title -->
+  <g transform="translate(640 250)">
+    <text x="0" y="0" font-family="Cinzel, Georgia, serif" font-size="74" font-weight="700" fill="url(#gold)">Witch Spell</text>
+    <text x="0" y="92" font-family="Cinzel, Georgia, serif" font-size="74" font-weight="700" fill="#3fa89b">Atelier</text>
+    <text x="2" y="150" font-family="Inter, Arial, sans-serif" font-size="26" fill="#b8a888">Simulador de magia interativo · fan-made</text>
+    <text x="2" y="196" font-family="Inter, Arial, sans-serif" font-size="20" fill="#8a7c63" letter-spacing="2">VANILLA JS · VITE · HTML5 CANVAS</text>
+  </g>
+</svg>

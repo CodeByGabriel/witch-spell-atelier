@@ -1,18 +1,25 @@
 :root {
-  --ink: #241b16;
-  --paper: #efe3c8;
-  --panel: #2a2420;
-  --panel-soft: #353029;
-  --panel-line: #4a4138;
-  --text: #efe6d6;
-  --text-dim: #b6a892;
-  --accent: #d9a441;
-  --accent-soft: #6fb4c8;
+  --ink: #211913;
+  --ink-deep: #16110d;
+  --paper: #f3e8cf;
+  --panel: #221c16;
+  --panel-soft: #2c251d;
+  --panel-line: #463a2c;
+  --text: #efe6d2;
+  --text-dim: #b8a888;
+  --gold: #c9a44a;
+  --gold-bright: #e6c66a;
+  --teal: #3fa89b;
+  --teal-deep: #2e7d74;
+  --plum: #9a5f86;
+  --accent: var(--gold);
+  --accent-soft: var(--teal);
   --active: #8fd07a;
   --invalid: #e0705f;
-  --prepared: #6fb4c8;
-  --radius: 12px;
-  --font: "Segoe UI", system-ui, sans-serif;
+  --prepared: var(--teal);
+  --radius: 14px;
+  --font: "Inter", system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
   --mono: "Cascadia Code", "Consolas", monospace;
 }
 
@@ -20,11 +27,15 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: var(--font);
   color: var(--text);
-  background: radial-gradient(circle at 30% 0%, #3a332c, #1c1815 70%);
+  background: var(--ink-deep);
   min-height: 100vh;
 }
 

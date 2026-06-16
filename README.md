@@ -176,6 +176,18 @@ tests/         suíte node --test
 
 ---
 
+## Deploy (Vercel)
+
+O projeto está pronto para a Vercel (Vite estático). Há um `vercel.json` com o
+preset `vite`, `outputDirectory: dist` e cache dos assets.
+
+1. Importe o repositório em [vercel.com/new](https://vercel.com/new) — a Vercel
+   detecta o Vite e usa `npm install` → `npm run build` → publica `dist/`.
+2. (Opcional) Via CLI: `npm i -g vercel` e então `vercel` / `vercel --prod`.
+3. Após o primeiro deploy, troque `og:url`/`og:image` no `index.html` pela URL
+   absoluta da Vercel (ex.: `https://seu-app.vercel.app/og-image.svg`) para o
+   preview do LinkedIn aparecer certinho.
+
 ## Deploy (GitHub Pages)
 
 O workflow em `.github/workflows/deploy.yml` builda com Vite e publica `dist/` no
