@@ -67,6 +67,42 @@ export function strokeLength(stroke) {
   return pathLength(stroke.points || []);
 }
 
+// Smoothness in [0,1]: 1 = clean line/curve, lower = jittery/wobbly. Compares
+// the raw path length to a heavily smoothed copy — jitter inflates the raw
+// length, while legitimate corners survive smoothing, so true wobble is
+// penalized without punishing sharp-but-clean shapes.
+export function pathSmoothness(points) {
+  if (points.length < 4) return 1;
+  const raw = pathLength(points);
+  if (raw < 1e-6) return 1;
+  let smoothed = points.map((p) => ({ x: p.x, y: p.y }));
+  for (let pass = 0; pass < 4; pass += 1) {
+    const next = [smoothed[0]];
+    for (let i = 1; i < smoothed.length - 1; i += 1) {
+      next.push({
+        x: smoothed[i - 1].x * 0.25 + smoothed[i].x * 0.5 + smoothed[i + 1].x * 0.25,
+        y: smoothed[i - 1].y * 0.25 + smoothed[i].y * 0.5 + smoothed[i + 1].y * 0.25
+      });
+    }
+    next.push(smoothed[smoothed.length - 1]);
+    smoothed = next;
+  }
+  return clamp(pathLength(smoothed) / raw);
+}
+
+// Length-weighted smoothness across a candidate's strokes.
+export function strokesSmoothness(strokes) {
+  let weighted = 0;
+  let totalLength = 0;
+  for (const stroke of strokes) {
+    const pts = stroke.points || stroke;
+    const len = pathLength(pts);
+    weighted += pathSmoothness(pts) * len;
+    totalLength += len;
+  }
+  return totalLength > 0 ? weighted / totalLength : 1;
+}
+
 export function allPoints(strokes) {
   const points = [];
   for (const stroke of strokes) {

@@ -51,7 +51,7 @@ export const CONFIG = Object.freeze({
 
   // ---- Stroke grouping into symbol candidates ------------------------------
   symbols: {
-    bboxPaddingNorm: 0.075,
+    bboxPaddingNorm: 0.035,
     centerDistanceNorm: 0.2,
     endpointDistanceNorm: 0.085,
     maxSymbolSizeNorm: 0.52,
@@ -81,7 +81,7 @@ export const CONFIG = Object.freeze({
   // ---- Recognition ----------------------------------------------------------
   recognition: {
     minConfidence: 0.48,
-    ambiguityGap: 0.065,
+    ambiguityGap: 0.045,
     messyNeatnessFloor: 0.5, // below this a recognized symbol is "valid_messy"
     sizeNormMin: 0.045,
     sizeNormMax: 0.46,

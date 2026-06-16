@@ -1,6 +1,8 @@
 // Builds the reference cards (sample spells, sigils, signs) with a small SVG
 // preview of each glyph's strokes.
 
+import { composeSampleStrokes } from "../dictionary/spellComposer.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ELEMENT_LABELS = {
   fire: "Fogo",
@@ -39,7 +41,7 @@ function badge(text) {
   return span;
 }
 
-function makeCard(entry, kind) {
+function makeCard(entry, kind, onSelect, dictionary) {
   const card = document.createElement("article");
   card.className = "reference-card";
 
@@ -51,7 +53,8 @@ function makeCard(entry, kind) {
   if (entry.element) header.appendChild(badge(ELEMENT_LABELS[entry.element] || entry.element));
   card.appendChild(header);
 
-  const strokes = kind === "sample" ? entry.strokes : entry.strokeTemplate.strokes;
+  const strokes =
+    kind === "sample" ? composeSampleStrokes(entry, dictionary) : entry.strokeTemplate.strokes;
   card.appendChild(strokePreview(strokes));
 
   const meta = document.createElement("p");
@@ -64,23 +67,42 @@ function makeCard(entry, kind) {
   }
   card.appendChild(meta);
 
-  if (kind === "sample" && entry.manifestations && entry.manifestations.length) {
+  if (kind === "sample" && entry.signs && entry.signs.length) {
     const tags = document.createElement("p");
     tags.className = "reference-card__tags";
-    tags.textContent = `sinais: ${entry.manifestations.join(", ")}`;
+    tags.textContent = `sinais: ${entry.signs.join(", ")}`;
     card.appendChild(tags);
+  }
+
+  if (kind === "sample" && typeof onSelect === "function") {
+    card.classList.add("reference-card--clickable");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.title = "Clique para conjurar no atelier";
+    const cue = document.createElement("span");
+    cue.className = "reference-card__cue";
+    cue.textContent = "▶ conjurar";
+    card.appendChild(cue);
+    const fire = () => onSelect(entry);
+    card.addEventListener("click", fire);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        fire();
+      }
+    });
   }
 
   return card;
 }
 
-function renderInto(container, entries, kind) {
+function renderInto(container, entries, kind, onSelect, dictionary) {
   if (!container) return;
-  container.replaceChildren(...entries.map((entry) => makeCard(entry, kind)));
+  container.replaceChildren(...entries.map((entry) => makeCard(entry, kind, onSelect, dictionary)));
 }
 
-export function renderDictionaryReference(elements, dictionary) {
-  renderInto(elements.sampleSpellReferenceCards, dictionary.sampleSpells, "sample");
+export function renderDictionaryReference(elements, dictionary, onSelectSample) {
+  renderInto(elements.sampleSpellReferenceCards, dictionary.sampleSpells, "sample", onSelectSample, dictionary);
   renderInto(elements.sigilReferenceCards, dictionary.sigils, "sigil");
   renderInto(elements.signReferenceCards, dictionary.signs, "sign");
 }

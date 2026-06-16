@@ -14,6 +14,7 @@ import {
   dominantAxisOrientationDeg,
   directedStrokeAngle,
   endpointClosedness,
+  strokesSmoothness,
   allPoints,
   clamp
 } from "../utils/geometry.js";
@@ -114,8 +115,13 @@ export function buildSymbolCandidates(strokes, classifications, ring, config) {
     const overdrawAmount = clamp(totalLength / perimeter - 0.5, 0, 3);
     const { layer, nearBoundary } = mapRadiusToLayer(radiusNorm, config);
     const strokeCount = strokeObjs.length;
+    const smoothness = strokesSmoothness(strokeObjs);
     const neatness = clamp(
-      0.92 - overdrawAmount * 0.28 - Math.log(strokeCount) * 0.16 - (nearBoundary ? 1 : 0) * 0.04
+      0.92 -
+        overdrawAmount * 0.28 -
+        Math.log(strokeCount) * 0.16 -
+        (nearBoundary ? 1 : 0) * 0.04 -
+        (1 - smoothness) * 0.55
     );
 
     if (sizeNorm > config.symbols.maxSymbolSizeNorm) continue;
@@ -137,6 +143,7 @@ export function buildSymbolCandidates(strokes, classifications, ring, config) {
       radialFacing,
       closedness,
       overdrawAmount,
+      smoothness,
       neatness,
       layer,
       nearBoundary

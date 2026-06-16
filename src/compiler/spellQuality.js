@@ -5,13 +5,26 @@ import { CONFIG } from "../config.js";
 import { GLYPH_WARNINGS } from "../parser/glyphWarnings.js";
 import { clamp } from "../utils/geometry.js";
 
+// How much a recognition status erodes quality — a clean "valid" keeps it all,
+// a messy/ambiguous/contaminated symbol shouldn't read as high quality.
+const STATUS_QUALITY = {
+  valid: 1,
+  valid_messy: 0.78,
+  ambiguous: 0.84,
+  contaminated: 0.55
+};
+
 export function calculateSpellQuality(glyphAST) {
   const ringNeatness = glyphAST.ring.neatness || 0;
   const globalNeatness = glyphAST.globalMetrics.neatness || 0;
   const primary = glyphAST.primarySigil;
-  const primaryQuality = primary
-    ? clamp(0.5 * primary.confidence + 0.5 * (primary.neatness ?? globalNeatness))
-    : globalNeatness;
+  let primaryQuality = globalNeatness;
+  if (primary) {
+    // Lean on neatness, not raw confidence — a blob can match a template well
+    // yet be drawn terribly.
+    primaryQuality = clamp(0.35 * primary.confidence + 0.65 * (primary.neatness ?? globalNeatness));
+    primaryQuality *= STATUS_QUALITY[primary.recognitionStatus] ?? 1;
+  }
   return clamp(0.25 * ringNeatness + 0.15 * globalNeatness + 0.6 * primaryQuality);
 }
 

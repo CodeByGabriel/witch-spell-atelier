@@ -12,6 +12,7 @@ const IDS = {
   statusValue: "statusValue",
   elementValue: "elementValue",
   manifestationValue: "manifestationValue",
+  spellReason: "spellReason",
   qualityMeter: "qualityMeter",
   stabilityMeter: "stabilityMeter",
   forceMeter: "forceMeter",

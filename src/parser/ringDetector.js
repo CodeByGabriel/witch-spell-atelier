@@ -9,6 +9,7 @@ import {
   pathLength,
   angleDegFromCenter,
   normalizeAngleDeg,
+  strokesSmoothness,
   mean,
   clamp
 } from "../utils/geometry.js";
@@ -161,10 +162,10 @@ export function measureRing(strokes, circle, config) {
     ? Math.sqrt(mean(residuals.map((r) => r * r)))
     : circle.radius;
   const roundness = clamp(1 - rmse / (circle.radius * 0.25));
-  const lineSmoothness = clamp(roundness * 0.9 + 0.1);
+  const lineSmoothness = strokesSmoothness(strokes);
   const circumference = 2 * Math.PI * circle.radius || 1;
   const overdrawAmount = clamp(nearLength / circumference - 1, 0, 3);
-  const baseNeatness = 0.35 * roundness + 0.45 * coverageRatio + 0.2 * lineSmoothness;
+  const baseNeatness = 0.3 * roundness + 0.35 * coverageRatio + 0.35 * lineSmoothness;
   const neatness = clamp(baseNeatness - overdrawAmount * 0.15);
 
   return { coverageRatio, gap, gapArcLength, roundness, lineSmoothness, overdrawAmount, neatness };
@@ -266,7 +267,10 @@ export function detectRing(strokes, previousRing, config) {
 
   merged.sort((a, b) => b.score - a.score);
   const primary = merged[0];
-  const others = merged.slice(1);
+  // A small, concentric closed shape (e.g. a square/hexagon sigil) is NOT a
+  // nested ring — it's the primary sigil. Only treat sizeable candidates as
+  // unsupported rings; smaller ones fall through to symbol recognition.
+  const others = merged.slice(1).filter((other) => other.radius >= primary.radius * 0.45);
 
   const nested = others.filter(
     (other) =>

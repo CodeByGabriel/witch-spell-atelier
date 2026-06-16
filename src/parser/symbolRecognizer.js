@@ -72,6 +72,9 @@ function scoreEntry(entry, candidate, normalized, config) {
   if (match.forbiddenCellInkRatio >= config.recognition.forbiddenInkContamination) {
     confidence *= config.recognition.contaminationPenalty;
   }
+  // A clean template match drawn as a jittery blob still shouldn't read as a
+  // confident sigil — taper confidence by how cleanly it was drawn.
+  confidence *= 0.78 + 0.22 * (candidate.neatness ?? 1);
 
   const reportedRotation =
     entry.kind === "sign"

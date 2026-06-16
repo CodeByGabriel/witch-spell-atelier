@@ -2,79 +2,97 @@
   {
     "id": "fire-column",
     "displayName": "Lança de Fogo",
-    "description": "Anel + sigilo de Fogo no centro + sinal de Coluna embaixo: dispara uma coluna de fogo para cima.",
+    "description": "Sigilo de Fogo com Coluna: dispara uma coluna de fogo para cima.",
     "element": "fire",
-    "manifestations": ["column"],
-    "strokes": [
-      [ {"x":0.92,"y":0.5},{"x":0.864,"y":0.71},{"x":0.71,"y":0.864},{"x":0.5,"y":0.92},{"x":0.29,"y":0.864},{"x":0.136,"y":0.71},{"x":0.08,"y":0.5},{"x":0.136,"y":0.29},{"x":0.29,"y":0.136},{"x":0.5,"y":0.08},{"x":0.71,"y":0.136},{"x":0.864,"y":0.29},{"x":0.92,"y":0.5} ],
-      [ {"x":0.5,"y":0.34},{"x":0.66,"y":0.62},{"x":0.34,"y":0.62},{"x":0.5,"y":0.34} ],
-      [ {"x":0.5,"y":0.7},{"x":0.5,"y":0.84} ],
-      [ {"x":0.42,"y":0.84},{"x":0.58,"y":0.84} ]
-    ]
+    "sigil": "fire",
+    "signs": ["column"]
   },
   {
     "id": "water-levitation",
     "displayName": "Orbe de Água",
     "description": "Sigilo de Água com Levitação: uma esfera de água que flutua suspensa.",
     "element": "water",
-    "manifestations": ["levitation"],
-    "strokes": [
-      [ {"x":0.92,"y":0.5},{"x":0.864,"y":0.71},{"x":0.71,"y":0.864},{"x":0.5,"y":0.92},{"x":0.29,"y":0.864},{"x":0.136,"y":0.71},{"x":0.08,"y":0.5},{"x":0.136,"y":0.29},{"x":0.29,"y":0.136},{"x":0.5,"y":0.08},{"x":0.71,"y":0.136},{"x":0.864,"y":0.29},{"x":0.92,"y":0.5} ],
-      [ {"x":0.34,"y":0.4},{"x":0.66,"y":0.4},{"x":0.5,"y":0.66},{"x":0.34,"y":0.4} ],
-      [ {"x":0.4,"y":0.82},{"x":0.46,"y":0.74},{"x":0.5,"y":0.72},{"x":0.54,"y":0.74},{"x":0.6,"y":0.82} ]
-    ]
+    "sigil": "water",
+    "signs": ["levitation"]
   },
   {
     "id": "wind-dispersion",
     "displayName": "Rajada",
     "description": "Sigilo de Vento com Dispersão: uma rajada que se espalha amplamente.",
     "element": "wind",
-    "manifestations": ["dispersion"],
-    "strokes": [
-      [ {"x":0.92,"y":0.5},{"x":0.864,"y":0.71},{"x":0.71,"y":0.864},{"x":0.5,"y":0.92},{"x":0.29,"y":0.864},{"x":0.136,"y":0.71},{"x":0.08,"y":0.5},{"x":0.136,"y":0.29},{"x":0.29,"y":0.136},{"x":0.5,"y":0.08},{"x":0.71,"y":0.136},{"x":0.864,"y":0.29},{"x":0.92,"y":0.5} ],
-      [ {"x":0.34,"y":0.46},{"x":0.42,"y":0.4},{"x":0.5,"y":0.5},{"x":0.58,"y":0.4},{"x":0.66,"y":0.46} ],
-      [ {"x":0.34,"y":0.6},{"x":0.42,"y":0.54},{"x":0.5,"y":0.64},{"x":0.58,"y":0.54},{"x":0.66,"y":0.6} ],
-      [ {"x":0.4,"y":0.72},{"x":0.5,"y":0.84},{"x":0.6,"y":0.72} ]
-    ]
+    "sigil": "wind",
+    "signs": ["dispersion"]
   },
   {
     "id": "earth-anchor",
     "displayName": "Muralha de Terra",
     "description": "Sigilo de Terra com Âncora: uma barreira estável e duradoura.",
     "element": "earth",
-    "manifestations": ["anchor"],
-    "strokes": [
-      [ {"x":0.92,"y":0.5},{"x":0.864,"y":0.71},{"x":0.71,"y":0.864},{"x":0.5,"y":0.92},{"x":0.29,"y":0.864},{"x":0.136,"y":0.71},{"x":0.08,"y":0.5},{"x":0.136,"y":0.29},{"x":0.29,"y":0.136},{"x":0.5,"y":0.08},{"x":0.71,"y":0.136},{"x":0.864,"y":0.29},{"x":0.92,"y":0.5} ],
-      [ {"x":0.38,"y":0.4},{"x":0.62,"y":0.4},{"x":0.62,"y":0.62},{"x":0.38,"y":0.62},{"x":0.38,"y":0.4} ],
-      [ {"x":0.5,"y":0.72},{"x":0.5,"y":0.86} ],
-      [ {"x":0.42,"y":0.79},{"x":0.58,"y":0.79} ]
-    ]
+    "sigil": "earth",
+    "signs": ["anchor"]
   },
   {
     "id": "light-extend",
     "displayName": "Raio de Luz",
-    "description": "Sigilo de Luz com Estender e Seta-guia: um feixe focado de longo alcance.",
+    "description": "Sigilo de Luz com Estender: um feixe focado de longo alcance.",
     "element": "light",
-    "manifestations": ["extend", "guide-arrow"],
-    "strokes": [
-      [ {"x":0.92,"y":0.5},{"x":0.864,"y":0.71},{"x":0.71,"y":0.864},{"x":0.5,"y":0.92},{"x":0.29,"y":0.864},{"x":0.136,"y":0.71},{"x":0.08,"y":0.5},{"x":0.136,"y":0.29},{"x":0.29,"y":0.136},{"x":0.5,"y":0.08},{"x":0.71,"y":0.136},{"x":0.864,"y":0.29},{"x":0.92,"y":0.5} ],
-      [ {"x":0.5,"y":0.36},{"x":0.5,"y":0.64} ],
-      [ {"x":0.37,"y":0.42},{"x":0.63,"y":0.58} ],
-      [ {"x":0.63,"y":0.42},{"x":0.37,"y":0.58} ],
-      [ {"x":0.66,"y":0.5},{"x":0.86,"y":0.5} ],
-      [ {"x":0.8,"y":0.44},{"x":0.87,"y":0.5},{"x":0.8,"y":0.56} ]
-    ]
+    "sigil": "light",
+    "signs": ["extend"]
   },
   {
     "id": "fire-convergence",
     "displayName": "Brasa Concentrada",
     "description": "Sigilo de Fogo com Convergência: o fogo se comprime em um ponto focal.",
     "element": "fire",
-    "manifestations": ["convergence"],
-    "strokes": [
-      [ {"x":0.92,"y":0.5},{"x":0.864,"y":0.71},{"x":0.71,"y":0.864},{"x":0.5,"y":0.92},{"x":0.29,"y":0.864},{"x":0.136,"y":0.71},{"x":0.08,"y":0.5},{"x":0.136,"y":0.29},{"x":0.29,"y":0.136},{"x":0.5,"y":0.08},{"x":0.71,"y":0.136},{"x":0.864,"y":0.29},{"x":0.92,"y":0.5} ],
-      [ {"x":0.5,"y":0.34},{"x":0.66,"y":0.62},{"x":0.34,"y":0.62},{"x":0.5,"y":0.34} ],
-      [ {"x":0.4,"y":0.84},{"x":0.5,"y":0.72},{"x":0.6,"y":0.84} ]
-    ]
+    "sigil": "fire",
+    "signs": ["convergence"]
+  },
+  {
+    "id": "ice-barrier",
+    "displayName": "Domo de Gelo",
+    "description": "Sigilo de Gelo com Barreira: um anel protetor de cristais que se sustenta.",
+    "element": "ice",
+    "sigil": "ice",
+    "signs": ["barrier"]
+  },
+  {
+    "id": "lightning-column",
+    "displayName": "Lança de Raio",
+    "description": "Sigilo de Raio com Coluna: uma descarga elétrica disparada para cima.",
+    "element": "lightning",
+    "sigil": "lightning",
+    "signs": ["column"]
+  },
+  {
+    "id": "water-convergence",
+    "displayName": "Esfera d'Água",
+    "description": "Sigilo de Água com Convergência: a água se comprime num ponto focal.",
+    "element": "water",
+    "sigil": "water",
+    "signs": ["convergence"]
+  },
+  {
+    "id": "light-pulse",
+    "displayName": "Pulso de Luz",
+    "description": "Sigilo de Luz com Pulso: ondas rítmicas de luz que irradiam do centro.",
+    "element": "light",
+    "sigil": "light",
+    "signs": ["pulse"]
+  },
+  {
+    "id": "earth-dispersion",
+    "displayName": "Avalanche",
+    "description": "Sigilo de Terra com Dispersão: pedras espalhadas amplamente para fora.",
+    "element": "earth",
+    "sigil": "earth",
+    "signs": ["dispersion"]
+  },
+  {
+    "id": "wind-vortex",
+    "displayName": "Redemoinho",
+    "description": "Sigilo de Vento com Vórtice: o ar gira em um redemoinho ao redor do anel.",
+    "element": "wind",
+    "sigil": "wind",
+    "signs": ["vortex"]
   }
 ]

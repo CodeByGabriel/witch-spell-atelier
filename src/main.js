@@ -3,6 +3,7 @@
 
 import { CONFIG } from "./config.js";
 import { loadDictionary } from "./dictionary/dictionaryLoader.js";
+import { composeSampleStrokes } from "./dictionary/spellComposer.js";
 import { createStrokeStore } from "./input/strokeStore.js";
 import { DrawingCapture } from "./input/drawingCapture.js";
 import { classifyDrawing } from "./parser/drawingClassifier.js";
@@ -14,6 +15,22 @@ import { updateSummary } from "./ui/spellSummaryView.js";
 import { updateDiagnostics } from "./ui/diagnosticsView.js";
 import { renderDictionaryReference } from "./ui/dictionaryReferenceView.js";
 import { setupCanvasSizing } from "./ui/canvasSizing.js";
+
+// Sample strokes are stored with few points; densify them so the cleaner's
+// smoothing pass doesn't round off corners when a sample is loaded.
+function densifyStroke(points, perSegment = 14) {
+  const out = [];
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const a = points[i];
+    const b = points[i + 1];
+    for (let s = 0; s < perSegment; s += 1) {
+      const t = s / perSegment;
+      out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
 
 class App {
   constructor() {
@@ -46,7 +63,7 @@ class App {
     this.capture.enable();
 
     setupTabs();
-    renderDictionaryReference(this.elements, this.dictionary);
+    renderDictionaryReference(this.elements, this.dictionary, (sample) => this.loadSample(sample));
     setupCanvasSizing(this.elements.canvasShell);
     this.wireControls();
 
@@ -104,6 +121,31 @@ class App {
     updateSummary(this.elements, pipeline, spellIR, this.store.count());
     if (this.diagnosticsEnabled) {
       updateDiagnostics(this.elements, this.store, pipeline, spellIR);
+    }
+  }
+
+  loadSample(sample) {
+    if (!sample) return;
+    const composed = composeSampleStrokes(sample, this.dictionary);
+    if (!composed.length) return;
+    this.store.clear();
+    this.previousRing = null;
+    this.previewStroke = null;
+    const cv = this.elements.glyphCanvas;
+    const cx = cv.width / 2;
+    const cy = cv.height / 2;
+    const size = Math.min(cv.width, cv.height) * 0.92;
+    for (const stroke of composed) {
+      const points = densifyStroke(stroke).map((p) => ({
+        x: cx + (p.x - 0.5) * size,
+        y: cy + (p.y - 0.5) * size
+      }));
+      this.store.addStroke({ points });
+    }
+    this.capture.setLocked(false);
+    this.recompute();
+    if (this.elements.canvasShell) {
+      this.elements.canvasShell.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
