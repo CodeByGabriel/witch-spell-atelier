@@ -1,22 +1,36 @@
 // Drives the effect canvas each animation frame from the SpellIR. Holds the
-// particle pool and resets it whenever the spell's signature changes.
+// particle pool and resets it whenever the spell's signature changes. Adds an
+// ambient glow, an activation flash and (for barrier spells) a protective ring
+// on top of the per-element particle systems.
 
 import { CONFIG } from "../config.js";
 import { clamp } from "../utils/geometry.js";
-import { spellEmission, resetParticles, pruneParticles } from "./effects/effectUtils.js";
+import {
+  spellEmission,
+  elapsedMs,
+  resetParticles,
+  pruneParticles,
+  ELEMENT_GLOW
+} from "./effects/effectUtils.js";
 import { drawFireEffect } from "./effects/fireEffect.js";
 import { drawWaterEffect } from "./effects/waterEffect.js";
 import { drawWindEffect } from "./effects/windEffect.js";
 import { drawEarthEffect } from "./effects/earthEffect.js";
 import { drawLightEffect } from "./effects/lightEffect.js";
+import { drawIceEffect } from "./effects/iceEffect.js";
+import { drawLightningEffect } from "./effects/lightningEffect.js";
 
 const EFFECTS = {
   fire: drawFireEffect,
   water: drawWaterEffect,
   wind: drawWindEffect,
   earth: drawEarthEffect,
-  light: drawLightEffect
+  light: drawLightEffect,
+  ice: drawIceEffect,
+  lightning: drawLightningEffect
 };
+
+const ACTIVATION_FLASH_MS = 340;
 
 export class SpellEffectRenderer {
   constructor(canvas, config = CONFIG) {
@@ -56,13 +70,58 @@ export class SpellEffectRenderer {
     }
 
     const emission = spellEmission(spellIR, timestamp, this.config);
+    const glow = ELEMENT_GLOW[spellIR.element] || [255, 230, 170];
+    const ctx = this.ctx;
+
+    ctx.globalCompositeOperation = "lighter";
+    this.drawAmbient(ring, glow, emission);
+    const elapsed = elapsedMs(spellIR, timestamp);
+    if (elapsed < ACTIVATION_FLASH_MS) this.drawActivationFlash(ring, glow, elapsed);
+
     const effect = EFFECTS[spellIR.element];
-    if (effect) {
-      this.ctx.globalCompositeOperation = "lighter";
-      effect(spellIR, ring, this.ctx, this.state, { dt, emission });
-      this.ctx.globalCompositeOperation = "source-over";
-    }
+    if (effect) effect(spellIR, ring, ctx, this.state, { dt, emission });
+
+    if (spellIR.primaryManifestation === "barrier") this.drawBarrierRing(ring, glow, timestamp, emission);
+    ctx.globalCompositeOperation = "source-over";
+
     pruneParticles(this.state);
+  }
+
+  drawAmbient(ring, glow, emission) {
+    const ctx = this.ctx;
+    const [r, g, b] = glow;
+    const radius = ring.radius * 1.15;
+    const grad = ctx.createRadialGradient(ring.center.x, ring.center.y, ring.radius * 0.1, ring.center.x, ring.center.y, radius);
+    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.16 * emission})`);
+    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(ring.center.x, ring.center.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  drawActivationFlash(ring, glow, elapsed) {
+    const ctx = this.ctx;
+    const [r, g, b] = glow;
+    const progress = clamp(elapsed / ACTIVATION_FLASH_MS);
+    const radius = ring.radius * (0.5 + progress * 1.3);
+    const alpha = (1 - progress) * 0.8;
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    ctx.lineWidth = (1 - progress) * 9 + 1;
+    ctx.beginPath();
+    ctx.arc(ring.center.x, ring.center.y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  drawBarrierRing(ring, glow, timestamp, emission) {
+    const ctx = this.ctx;
+    const [r, g, b] = glow;
+    const pulse = 0.5 + 0.5 * Math.sin(timestamp * 0.006);
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(0.18 + 0.12 * pulse) * emission})`;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(ring.center.x, ring.center.y, ring.radius * 0.7, 0, Math.PI * 2);
+    ctx.stroke();
   }
 
   drawInvalidRing(ring, timestamp) {
@@ -80,7 +139,7 @@ export class SpellEffectRenderer {
 
   drawPreparedGlow(ring, timestamp) {
     const ctx = this.ctx;
-    const pulse = 0.35 + 0.25 * Math.sin(timestamp * (Math.PI * 2) / 520);
+    const pulse = 0.35 + 0.25 * Math.sin((timestamp * (Math.PI * 2)) / 520);
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
     const gradient = ctx.createRadialGradient(

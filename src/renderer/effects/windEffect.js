@@ -1,41 +1,35 @@
-// Wind: pale curved streaks drawn as short line segments. Low stability adds
-// curl/turbulence; spread fans the streaks out.
-
+// Wind: pale curved streaks with turbulence; low stability adds curl.
 import {
   portalPlane,
-  randomPortalPoint,
   screenDirection,
   scaledParticleCount,
+  manifestationSpawn,
+  applyManifestation,
   emitToTarget,
   particleAlpha,
+  drawStreak,
   randomBetween
 } from "./effectUtils.js";
+
+const GLOW = [184, 232, 215];
+const CORE = [228, 250, 235];
 
 export function drawWindEffect(spellIR, ring, ctx, state, env) {
   const { dt, emission } = env;
   const plane = portalPlane(spellIR, ring);
   const dir = screenDirection(spellIR);
-  const speed = (1.6 + spellIR.force * 3.2) * spellIR.effectScale;
+  const speed = (1.8 + spellIR.force * 3.2) * spellIR.effectScale;
   const curlAmount = (1 - spellIR.stability) * 0.05 + 0.005;
   const lineWidth = (2.2 + spellIR.force * 3) * spellIR.effectScale;
   const target = scaledParticleCount(80 + spellIR.force * 100, spellIR, emission);
 
   emitToTarget(state, target, () => {
-    const origin = randomPortalPoint(plane);
-    const fan = randomBetween(-1, 1) * spellIR.spread;
-    return {
-      x: origin.x,
-      y: origin.y,
-      px: origin.x,
-      py: origin.y,
-      vx: dir.x * speed + dir.y * fan * speed * 0.4,
-      vy: dir.y * speed - dir.x * fan * speed * 0.4,
-      age: 0,
-      life: randomBetween(40, 78) * (0.7 + spellIR.range * 0.9)
-    };
+    const base = manifestationSpawn(spellIR, ring, plane, dir, speed);
+    return { ...base, px: base.x, py: base.y, age: 0, life: randomBetween(40, 78) * (0.7 + spellIR.range * 0.9) };
   });
 
   for (const p of state.particles) {
+    applyManifestation(p, spellIR, ring, dt);
     const curl = randomBetween(-curlAmount, curlAmount);
     const nvx = p.vx + curl * p.vy * dt;
     const nvy = p.vy - curl * p.vx * dt;
@@ -48,20 +42,9 @@ export function drawWindEffect(spellIR, ring, ctx, state, env) {
     p.age += dt;
   }
 
-  ctx.lineCap = "round";
   for (const p of state.particles) {
     const alpha = particleAlpha(p) * emission;
-    ctx.strokeStyle = `rgba(196, 236, 220, ${0.22 * alpha})`;
-    ctx.lineWidth = lineWidth * 2.6;
-    ctx.beginPath();
-    ctx.moveTo(p.px, p.py);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-    ctx.strokeStyle = `rgba(228, 250, 235, ${0.85 * alpha})`;
-    ctx.lineWidth = lineWidth;
-    ctx.beginPath();
-    ctx.moveTo(p.px, p.py);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
+    drawStreak(ctx, p.px, p.py, p.x, p.y, lineWidth * 2.6, GLOW, alpha * 0.22);
+    drawStreak(ctx, p.px, p.py, p.x, p.y, lineWidth, CORE, alpha * 0.85);
   }
 }

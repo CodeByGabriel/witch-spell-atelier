@@ -113,5 +113,48 @@
         ]
       ]
     }
+  },
+  {
+    "id": "ice",
+    "displayName": "Gelo",
+    "element": "ice",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": true,
+    "semantic": { "force": 0.1, "focus": 0.14, "spread": -0.02, "range": 0.06, "lifetimeBias": 0.2 },
+    "sourceNotes": "Sigilo niche fan-made: um hexágono cristalino, a geada que se forma.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.5, "y": 0.1 },
+          { "x": 0.846, "y": 0.3 },
+          { "x": 0.846, "y": 0.7 },
+          { "x": 0.5, "y": 0.9 },
+          { "x": 0.154, "y": 0.7 },
+          { "x": 0.154, "y": 0.3 },
+          { "x": 0.5, "y": 0.1 }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lightning",
+    "displayName": "Raio",
+    "element": "lightning",
+    "allowedLayers": ["center", "middle"],
+    "recognitionRotationInvariant": false,
+    "semantic": { "force": 0.22, "focus": 0.2, "spread": 0.04, "range": 0.24, "lifetimeBias": -0.12 },
+    "sourceNotes": "Sigilo niche fan-made: um raio em ziguezague vertical, a faísca que desce.",
+    "strokeTemplate": {
+      "sourceAspectRatio": 0.7,
+      "strokes": [
+        [
+          { "x": 0.62, "y": 0.1 },
+          { "x": 0.4, "y": 0.46 },
+          { "x": 0.64, "y": 0.46 },
+          { "x": 0.38, "y": 0.9 }
+        ]
+      ]
+    }
   }
 ]

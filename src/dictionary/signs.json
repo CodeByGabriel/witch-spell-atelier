@@ -202,5 +202,63 @@
         [ { "x": 0.2, "y": 0.5 }, { "x": 0.8, "y": 0.5 } ]
       ]
     }
+  },
+  {
+    "id": "vortex",
+    "displayName": "Vórtice",
+    "allowedLayers": ["middle", "outer"],
+    "sourceNotes": "Faz o efeito girar em um redemoinho ao redor do centro.",
+    "semantic": { "manifestation": "vortex", "directionMode": "position", "force": 0.06, "focus": 0.18, "spread": -0.1, "range": 0.04, "lifetimeBias": 0.06 },
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [
+          { "x": 0.55, "y": 0.5 }, { "x": 0.5, "y": 0.579 }, { "x": 0.392, "y": 0.5 }, { "x": 0.5, "y": 0.363 },
+          { "x": 0.667, "y": 0.5 }, { "x": 0.5, "y": 0.696 }, { "x": 0.275, "y": 0.5 }, { "x": 0.5, "y": 0.246 },
+          { "x": 0.783, "y": 0.5 }, { "x": 0.5, "y": 0.812 }, { "x": 0.159, "y": 0.5 }, { "x": 0.5, "y": 0.129 },
+          { "x": 0.9, "y": 0.5 }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "barrier",
+    "displayName": "Barreira",
+    "allowedLayers": ["middle", "outer"],
+    "sourceNotes": "Prende o efeito em um anel protetor, segurando a dispersão por mais tempo.",
+    "semantic": { "manifestation": "barrier", "directionMode": "position", "force": 0.02, "focus": 0.1, "spread": 0.12, "range": -0.1, "lifetimeBias": 0.22 },
+    "strokeTemplate": {
+      "sourceAspectRatio": 0.6,
+      "strokes": [
+        [ { "x": 0.66, "y": 0.18 }, { "x": 0.34, "y": 0.18 }, { "x": 0.34, "y": 0.82 }, { "x": 0.66, "y": 0.82 } ]
+      ]
+    }
+  },
+  {
+    "id": "pulse",
+    "displayName": "Pulso",
+    "allowedLayers": ["middle", "outer"],
+    "sourceNotes": "Faz o efeito pulsar em ondas rítmicas a partir do centro.",
+    "semantic": { "manifestation": "pulse", "directionMode": "position", "force": 0.16, "focus": 0.04, "spread": 0.06, "range": 0.08, "lifetimeBias": -0.04 },
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.0,
+      "strokes": [
+        [ { "x": 0.5, "y": 0.16 }, { "x": 0.84, "y": 0.5 }, { "x": 0.5, "y": 0.84 }, { "x": 0.16, "y": 0.5 }, { "x": 0.5, "y": 0.16 } ]
+      ]
+    }
+  },
+  {
+    "id": "surge",
+    "displayName": "Surto",
+    "allowedLayers": ["middle", "outer"],
+    "sourceNotes": "Duplo chevron que intensifica bastante a força do feitiço.",
+    "semantic": { "manifestation": null, "directionMode": "position", "force": 0.3, "focus": 0.16, "spread": -0.04, "range": 0.1, "lifetimeBias": -0.06 },
+    "strokeTemplate": {
+      "sourceAspectRatio": 1.2,
+      "strokes": [
+        [ { "x": 0.24, "y": 0.55 }, { "x": 0.5, "y": 0.28 }, { "x": 0.76, "y": 0.55 } ],
+        [ { "x": 0.24, "y": 0.78 }, { "x": 0.5, "y": 0.51 }, { "x": 0.76, "y": 0.78 } ]
+      ]
+    }
   }
 ]

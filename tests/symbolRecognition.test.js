@@ -23,8 +23,8 @@ function recognize(strokes) {
   return recognizeCandidates(candidates, dict, CONFIG);
 }
 
-test("each of the five element sigils is recognized in the center", () => {
-  for (const element of ["fire", "water", "wind", "earth", "light"]) {
+test("each element sigil is recognized in the center", () => {
+  for (const element of ["fire", "water", "wind", "earth", "light", "ice", "lightning"]) {
     const strokes = placeTemplate(sigilTemplate(dict, element), RING.center.x, RING.center.y, 150, "g");
     const recs = recognize(strokes);
     assert.equal(recs.length, 1, `${element}: expected one candidate`);

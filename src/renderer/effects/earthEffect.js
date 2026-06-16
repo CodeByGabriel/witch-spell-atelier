@@ -1,11 +1,10 @@
-// Earth: slow, heavy brown squares that drift outward and settle. Heavier and
-// slower than the other elements; spread widens the spray.
-
+// Earth: heavy brown chunks that tumble and settle, slower than the rest.
 import {
   portalPlane,
-  randomPortalPoint,
   screenDirection,
   scaledParticleCount,
+  manifestationSpawn,
+  applyManifestation,
   emitToTarget,
   particleAlpha,
   particleDepth,
@@ -16,17 +15,13 @@ export function drawEarthEffect(spellIR, ring, ctx, state, env) {
   const { dt, emission } = env;
   const plane = portalPlane(spellIR, ring);
   const dir = screenDirection(spellIR);
-  const speed = (0.6 + spellIR.force * 1.8) * spellIR.effectScale;
-  const spray = (0.4 + spellIR.spread) * speed;
+  const speed = (0.7 + spellIR.force * 1.8) * spellIR.effectScale;
   const target = scaledParticleCount(60 + spellIR.force * 70, spellIR, emission);
 
   emitToTarget(state, target, () => {
-    const origin = randomPortalPoint(plane);
+    const base = manifestationSpawn(spellIR, ring, plane, dir, speed * 0.7);
     return {
-      x: origin.x,
-      y: origin.y,
-      vx: dir.x * speed + randomBetween(-spray, spray),
-      vy: dir.y * speed + randomBetween(-spray, spray),
+      ...base,
       size: randomBetween(4, 9) * spellIR.effectScale,
       spin: randomBetween(-0.1, 0.1),
       angle: randomBetween(0, Math.PI),
@@ -36,6 +31,7 @@ export function drawEarthEffect(spellIR, ring, ctx, state, env) {
   });
 
   for (const p of state.particles) {
+    applyManifestation(p, spellIR, ring, dt);
     p.vx *= 0.985;
     p.vy += spellIR.gravity * 0.16 * dt;
     p.x += p.vx * dt;
@@ -51,9 +47,9 @@ export function drawEarthEffect(spellIR, ring, ctx, state, env) {
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.angle);
-    ctx.fillStyle = `rgba(146, 104, 58, ${0.8 * alpha})`;
+    ctx.fillStyle = `rgba(158, 116, 66, ${0.85 * alpha})`;
     ctx.fillRect(-size / 2, -size / 2, size, size);
-    ctx.fillStyle = `rgba(99, 70, 38, ${0.5 * alpha})`;
+    ctx.fillStyle = `rgba(99, 70, 38, ${0.55 * alpha})`;
     ctx.fillRect(-size / 2, -size / 2, size, size / 2);
     ctx.restore();
   }

@@ -104,22 +104,30 @@ suportado. Sendo válido, agrega os sinais em **manifestações** (`aura` / `col
 
 ### 4. Renderer (`src/renderer/`)
 `canvasRenderer` desenha o papel, as guias e a tinta no `glyphCanvas`; o
-`spellEffectRenderer` lê o SpellIR a cada frame e despacha para um dos **5 sistemas
-de partículas** (`fire / water / wind / earth / light`), onde `force` controla
-velocidade/quantidade, `direction` define a emissão projetada em 3D, e
-`spread / focus / range / gravity / stability` moldam o movimento.
+`spellEffectRenderer` lê o SpellIR a cada frame. A **aparência** vem do elemento
+(7 sistemas de partículas: `fire / water / wind / earth / light / ice / lightning`,
+cada um com cor, forma e trilhas próprias) e o **movimento** vem da manifestação —
+um campo de força compartilhado: `column` (feixe vertical), `levitation` (órbita),
+`convergence` (sucção a um ponto), `dispersion` (explosão), `vortex` (redemoinho),
+`barrier` (anel protetor), `pulse` (pulsação) e `aura` (subida ambiente). Por cima,
+há **brilho ambiente** colorido sob o anel, um **flash de ativação** e *bloom*
+aditivo. `force` controla velocidade/quantidade, `direction` projeta a emissão em
+3D, e `spread / focus / range / gravity / stability` moldam o resto.
 
 ---
 
 ## Dicionário (interpretações fan-made)
 
 Em `src/dictionary/`:
-- **5 sigilos** (`sigils.json`): `fire` (triângulo ↑), `water` (triângulo ↓),
-  `wind` (ziguezague), `earth` (quadrado), `light` (asterisco).
-- **15 sinais** (`signs.json`): manifestações (`column`, `levitation`,
-  `convergence`, `dispersion`), direção (`guide-arrow`, `inward-tick`) e
-  modificadores dedicados (`amplify`, `dampen`, `focus`, `disperse-wide`,
-  `extend`, `contract`, `sustain`, `fade`, `anchor`).
+- **7 sigilos** (`sigils.json`): os 5 elementos canônicos — `fire` (triângulo ↑),
+  `water` (triângulo ↓), `wind` (ziguezague), `earth` (quadrado), `light`
+  (asterisco) — mais 2 sigilos *niche* fan-made: `ice` (hexágono) e `lightning`
+  (raio em ziguezague). O lore permite sigilos fora dos 5 (não-proibidos).
+- **19 sinais** (`signs.json`): manifestações (`column`, `levitation`,
+  `convergence`, `dispersion`, `vortex`, `barrier`, `pulse`), direção
+  (`guide-arrow`, `inward-tick`) e modificadores dedicados (`amplify`, `dampen`,
+  `focus`, `disperse-wide`, `extend`, `contract`, `sustain`, `fade`, `anchor`,
+  `surge`). Inspirados nos ~35 *keystones* do lore, como interpretações próprias.
 - **6 feitiços de exemplo** (`sample-spells.json`) mostrados no painel de
   referência.
 

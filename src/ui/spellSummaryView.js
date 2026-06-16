@@ -8,7 +8,9 @@ const ELEMENT_LABELS = {
   water: "Água",
   wind: "Vento",
   earth: "Terra",
-  light: "Luz"
+  light: "Luz",
+  ice: "Gelo",
+  lightning: "Raio"
 };
 
 const MANIFESTATION_LABELS = {
@@ -17,6 +19,9 @@ const MANIFESTATION_LABELS = {
   levitation: "Levitação",
   convergence: "Convergência",
   dispersion: "Dispersão",
+  vortex: "Vórtice",
+  barrier: "Barreira",
+  pulse: "Pulso",
   none: "—"
 };
 

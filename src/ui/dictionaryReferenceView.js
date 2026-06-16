@@ -7,7 +7,9 @@ const ELEMENT_LABELS = {
   water: "Água",
   wind: "Vento",
   earth: "Terra",
-  light: "Luz"
+  light: "Luz",
+  ice: "Gelo",
+  lightning: "Raio"
 };
 
 function strokePreview(strokes) {

@@ -6,6 +6,7 @@ import { directionFromTiltAngles } from "../src/compiler/spellDirection.js";
 const canvas = document.getElementById("effectCanvas");
 const renderer = new SpellEffectRenderer(canvas, CONFIG);
 const elementSelect = document.getElementById("elementSelect");
+const manifestationSelect = document.getElementById("manifestationSelect");
 const rangesHost = document.getElementById("ranges");
 
 const ring = {
@@ -51,8 +52,16 @@ for (const r of RANGES) {
   rangesHost.appendChild(row);
 }
 
+function buildManifestations(id) {
+  if (id === "convergence") {
+    return { convergence: { strength: 1, point: { x: 0, y: 0 }, radius: 0.2, rigidity: 0.6 } };
+  }
+  return { [id]: { strength: 1 } };
+}
+
 function buildSpellIR(timestamp) {
   const direction = directionFromTiltAngles(values.xTilt, values.yTilt, CONFIG);
+  const manifestation = manifestationSelect.value;
   return {
     type: "SpellIR",
     valid: true,
@@ -64,8 +73,8 @@ function buildSpellIR(timestamp) {
     elementConfidence: 1,
     primarySizeNorm: 0.3,
     effectScale: values.effectScale,
-    primaryManifestation: "aura",
-    manifestations: { aura: { strength: 1 } },
+    primaryManifestation: manifestation,
+    manifestations: buildManifestations(manifestation),
     direction,
     directionCoherence: Math.hypot(direction.x, direction.y),
     gravity: values.gravity,
@@ -78,7 +87,7 @@ function buildSpellIR(timestamp) {
     quality: 0.8,
     neatness: 0.8,
     warnings: [],
-    signature: `lab:${elementSelect.value}`
+    signature: `lab:${elementSelect.value}:${manifestation}`
   };
 }
 

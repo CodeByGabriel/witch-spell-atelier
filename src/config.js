@@ -108,7 +108,7 @@ export const CONFIG = Object.freeze({
   compiler: {
     minimumPrimarySigilConfidence: 0.62,
     primarySigilAmbiguityGap: 0.05,
-    supportedElements: ["fire", "water", "wind", "earth", "light"],
+    supportedElements: ["fire", "water", "wind", "earth", "light", "ice", "lightning"],
     centerLayerSelectionBonus: 0.12,
     innerLayerSelectionBonus: 0.06,
     innerLayerRadiusNorm: 0.45,
