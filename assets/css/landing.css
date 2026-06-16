@@ -189,6 +189,34 @@
     transform: rotate(360deg);
   }
 }
+
+/* Cycling sigil: upright (does not spin with the rings), drawn per element. */
+.hero__sigil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vh, 720px);
+  height: min(78vh, 720px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.62;
+}
+.hero__sigil svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hero-sigil {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.hero-sigil.is-active {
+  opacity: 1;
+}
+.hero-sigil path {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
 .hero__content {
   position: relative;
   z-index: 2;
@@ -225,6 +253,10 @@
   color: var(--text-dim);
   font-size: clamp(1rem, 2.2vw, 1.15rem);
   line-height: 1.65;
+}
+.hero__lead .accent {
+  color: var(--teal);
+  font-weight: 500;
 }
 .hero__actions {
   margin-top: 32px;
@@ -474,12 +506,17 @@
 /* ---------- Scroll reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(32px) scale(0.985);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.68, 0.16, 1),
+    transform 0.9s cubic-bezier(0.22, 0.68, 0.16, 1),
+    filter 0.9s ease;
 }
 .reveal.in-view {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -489,6 +526,10 @@
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
+    transition: none;
+  }
+  .hero-sigil {
     transition: none;
   }
   .hero__ring svg,

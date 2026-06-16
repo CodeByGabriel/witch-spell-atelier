@@ -3,7 +3,10 @@
 // simulator (main.js) — only touches landing elements, and bails politely if
 // any are absent. Honours prefers-reduced-motion.
 
+import { loadDictionary } from "../dictionary/dictionaryLoader.js";
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 function dismissLoadingVeil() {
   const veil = document.getElementById("loadingVeil");
@@ -47,16 +50,91 @@ function setupReveal() {
   }
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      }
+      // Stagger items that enter together so they cascade in, top to bottom.
+      const incoming = entries.filter((e) => e.isIntersecting);
+      incoming.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      incoming.forEach((entry, i) => {
+        entry.target.style.transitionDelay = `${Math.min(i, 6) * 90}ms`;
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      });
     },
     { threshold: 0.15 }
   );
   items.forEach((el) => observer.observe(el));
+}
+
+// Cycles the hero's central sigil through every dictionary sigil, drawing each
+// one in its element's colour.
+async function setupHeroSigilCycle() {
+  const stage = document.getElementById("heroSigilStage");
+  if (!stage) return;
+  let dict;
+  try {
+    dict = await loadDictionary();
+  } catch {
+    return;
+  }
+  const ELEMENT_COLOR = {
+    fire: "#f0843a",
+    water: "#5aa6e8",
+    wind: "#8fe0c0",
+    earth: "#cf9a52",
+    light: "#f0d870",
+    ice: "#9fe0f2",
+    lightning: "#a9c0ff"
+  };
+  const map = (v) => 120 + v * 160; // center 200, span 160 -> range [120, 280]
+
+  const groups = (dict.sigils || []).map((sig) => {
+    const g = document.createElementNS(SVG_NS, "g");
+    g.classList.add("hero-sigil");
+    const color = ELEMENT_COLOR[sig.element] || "#c9a44a";
+    const paths = (sig.strokeTemplate.strokes || []).map((stroke) => {
+      const d = stroke
+        .map((p, i) => `${i ? "L" : "M"}${map(p.x).toFixed(1)} ${map(p.y).toFixed(1)}`)
+        .join(" ");
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", "2.6");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.style.color = color; // for the drop-shadow glow (currentColor)
+      g.appendChild(path);
+      return path;
+    });
+    stage.appendChild(g);
+    return { g, paths };
+  });
+  if (!groups.length) return;
+
+  const drawSigil = (paths, animate) => {
+    paths.forEach((p) => {
+      const len = p.getTotalLength() || 200;
+      p.style.strokeDasharray = String(len);
+      if (animate) {
+        p.style.transition = "none";
+        p.style.strokeDashoffset = String(len);
+        p.getBoundingClientRect(); // force reflow so the draw-in animates
+        p.style.transition = "stroke-dashoffset 1.3s ease";
+      }
+      p.style.strokeDashoffset = "0";
+    });
+  };
+
+  let index = 0;
+  drawSigil(groups[0].paths, !reduceMotion);
+  groups[0].g.classList.add("is-active");
+  if (reduceMotion || groups.length < 2) return;
+
+  setInterval(() => {
+    groups[index].g.classList.remove("is-active");
+    index = (index + 1) % groups.length;
+    drawSigil(groups[index].paths, true);
+    groups[index].g.classList.add("is-active");
+  }, 3600);
 }
 
 function setupHeroGlints() {
@@ -128,6 +206,7 @@ function boot() {
   buildHeroTicks();
   setupReveal();
   setupHeroGlints();
+  setupHeroSigilCycle();
 }
 
 if (document.readyState === "loading") {
