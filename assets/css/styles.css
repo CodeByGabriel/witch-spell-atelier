@@ -138,6 +138,12 @@ body {
   color: var(--text);
 }
 
+.btn.is-active {
+  background: var(--accent);
+  color: #2a1d0a;
+  border-color: var(--accent);
+}
+
 .control-panel__toggles {
   display: flex;
   flex-direction: column;
@@ -301,6 +307,10 @@ body {
 
 .canvas-shell.locked #glyphCanvas {
   cursor: not-allowed;
+}
+
+.canvas-shell.erasing #glyphCanvas {
+  cursor: cell;
 }
 
 .canvas-shell.portal-active {

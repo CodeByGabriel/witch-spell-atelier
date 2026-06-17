@@ -39,6 +39,8 @@ class App {
     this.elements = getElements();
     this.store = createStrokeStore();
     this.previewStroke = null;
+    this.eraserCursor = null;
+    this.eraserMode = false;
     this.previousRing = null;
     this.pipeline = null;
     this.spellIR = null;
@@ -58,6 +60,12 @@ class App {
       added: () => {
         this.previewStroke = null;
         this.recompute();
+      },
+      erased: (ids) => {
+        if (this.store.removeStrokes(ids) > 0) this.recompute();
+      },
+      eraserCursor: (cursor) => {
+        this.eraserCursor = cursor;
       }
     });
     this.capture.enable();
@@ -84,6 +92,10 @@ class App {
       this.previousRing = null;
       this.previewStroke = null;
       this.recompute();
+    });
+
+    this.elements.eraserButton.addEventListener("click", () => {
+      this.setEraserMode(!this.eraserMode);
     });
 
     guidesToggle.addEventListener("change", (event) => {
@@ -124,8 +136,18 @@ class App {
     }
   }
 
+  setEraserMode(on) {
+    this.eraserMode = on;
+    this.capture.setMode(on ? "erase" : "draw");
+    this.elements.eraserButton.classList.toggle("is-active", on);
+    this.elements.eraserButton.setAttribute("aria-pressed", String(on));
+    if (this.elements.canvasShell) this.elements.canvasShell.classList.toggle("erasing", on);
+    if (!on) this.eraserCursor = null;
+  }
+
   loadSample(sample) {
     if (!sample) return;
+    if (this.eraserMode) this.setEraserMode(false);
     const composed = composeSampleStrokes(sample, this.dictionary);
     if (!composed.length) return;
     this.store.clear();
@@ -157,6 +179,7 @@ class App {
         ring: this.pipeline.ring,
         candidates: this.pipeline.candidates,
         spellIR: this.spellIR,
+        eraserCursor: this.eraserCursor,
         timestamp
       });
       this.renderer.renderEffect(this.spellIR, this.pipeline.ring, timestamp);

@@ -54,6 +54,20 @@ export function drawGlowingStroke(ctx, stroke, timestamp, fade = 1) {
   ctx.restore();
 }
 
+export function drawEraserCursor(ctx, cursor) {
+  if (!cursor) return;
+  ctx.save();
+  ctx.strokeStyle = "rgba(36, 27, 22, 0.5)";
+  ctx.fillStyle = "rgba(220, 112, 95, 0.12)";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.arc(cursor.x, cursor.y, cursor.radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
 export function drawRingDebug(ctx, ring) {
   if (!ring || !ring.found) return;
   ctx.save();

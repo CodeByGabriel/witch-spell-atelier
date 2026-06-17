@@ -33,6 +33,13 @@ export function createStrokeStore() {
     return strokes.pop() || null;
   }
 
+  function removeStrokes(ids) {
+    const set = new Set(ids);
+    const before = strokes.length;
+    strokes = strokes.filter((stroke) => !set.has(stroke.id));
+    return before - strokes.length;
+  }
+
   function clear() {
     strokes = [];
     nextId = 1;
@@ -51,5 +58,5 @@ export function createStrokeStore() {
     }));
   }
 
-  return { addStroke, undo, clear, count, getStrokes };
+  return { addStroke, undo, removeStrokes, clear, count, getStrokes };
 }

@@ -6,6 +6,7 @@ import { drawPaper, drawGuides } from "./paperRenderer.js";
 import {
   drawStrokes,
   drawGlowingStroke,
+  drawEraserCursor,
   drawRingDebug,
   drawStrokeIdDebug,
   drawCandidateDebug
@@ -30,7 +31,7 @@ export class CanvasRenderer {
     this.showDebug = value;
   }
 
-  renderGlyph({ strokes, previewStroke, ring, candidates, spellIR, timestamp }) {
+  renderGlyph({ strokes, previewStroke, ring, candidates, spellIR, eraserCursor, timestamp }) {
     const ctx = this.glyphCtx;
     const { width, height } = this.glyphCanvas;
     drawPaper(ctx, width, height, this.config);
@@ -53,6 +54,8 @@ export class CanvasRenderer {
       drawStrokeIdDebug(ctx, strokes);
       if (candidates) drawCandidateDebug(ctx, candidates);
     }
+
+    if (eraserCursor) drawEraserCursor(ctx, eraserCursor);
   }
 
   renderEffect(spellIR, ring, timestamp) {

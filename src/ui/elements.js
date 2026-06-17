@@ -6,6 +6,7 @@ const IDS = {
   effectCanvas: "effectCanvas",
   canvasHint: "canvasHint",
   undoButton: "undoButton",
+  eraserButton: "eraserButton",
   clearButton: "clearButton",
   guidesToggle: "guidesToggle",
   diagnosticsToggle: "diagnosticsToggle",

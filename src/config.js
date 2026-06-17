@@ -11,7 +11,8 @@ export const CONFIG = Object.freeze({
     minPointDistance: 1.4, // canvas px between retained points
     minStrokeLength: 7, // canvas px; shorter strokes are discarded
     smoothingPasses: 1, // [0.25, 0.5, 0.25] kernel passes
-    pressureDefault: 0.5
+    pressureDefault: 0.5,
+    eraserRadius: 24 // canvas px; strokes touched within this radius are erased
   },
 
   // ---- Ring detection -------------------------------------------------------
